@@ -1,20 +1,24 @@
-# SR HydroTrack — Java Micro Project
+# SR HydroTrack
 
-SR HydroTrack is a small daily water-intake tracker demo. It displays a 2,000 ml daily goal, lets a user log 150 ml, 250 ml, or 500 ml, updates progress, lists today's entries, and can undo the latest entry. The supplied SR logo is included in the app window and in `assets/sr-hydrotrack-logo.png`.
+SR HydroTrack is a hydration tracking micro project with Java desktop and SwiftUI iOS demonstrations. It records water intake, displays progress toward a daily goal, and maintains a chronological log of entries.
 
-## Important platform note
+## Features
 
-This demo uses Java Swing, so it runs as a desktop app on your Mac. It is **not an iPhone app** and cannot be installed on your friend's iPhone. To share it with her, send the project folder (or ZIP) and report for review, or show her the running demo over a video call. A real iPhone installation would require a native iOS implementation in Swift or a cross-platform framework and Apple signing/distribution.
+- Daily intake goal with a progress indicator
+- Quick-add serving sizes of 150 ml, 250 ml, and 500 ml
+- Daily water entry log
+- Undo for the most recent entry
+- SR HydroTrack branding and supplied logo
 
-## Run on your Mac
+## Java desktop application
 
-Requires a JDK (Java 17 or newer recommended). In Terminal, from this folder:
+The Java Swing application runs on macOS, Windows, and Linux with a JDK installed. From the repository root, run:
 
 ```sh
 ./run.sh
 ```
 
-Or run manually:
+To compile and launch manually:
 
 ```sh
 javac -d out src/hydrotrack/HydroTrackApp.java
@@ -22,17 +26,19 @@ cp assets/sr-hydrotrack-logo.png out/sr-hydrotrack-logo.png
 java -cp out hydrotrack.HydroTrackApp
 ```
 
-No external dependencies are required. The demo keeps entries in memory and clears them when it closes.
+The desktop application uses the Java standard library. Intake entries are stored in memory and reset when the application closes.
 
-## Share with your friend
+## iOS demonstration
 
-1. Zip the `HydroTrack` folder.
-2. Send the ZIP and `docs/PROJECT_REPORT.md` using AirDrop, Messages, Mail, or a shared drive.
-3. Your friend can read the report and see the logo on iPhone. The Java desktop demo itself needs a Mac or other desktop with Java.
+The SwiftUI prototype is located in [`iOS-demo`](iOS-demo). Open the Xcode project in that directory and select an iPhone simulator to build and run it. Installing on a physical device requires Xcode development signing.
 
-## Project files
+## Project structure
 
-- `src/hydrotrack/HydroTrackApp.java` — UI and interaction logic.
-- `assets/sr-hydrotrack-logo.png` — supplied SR brand logo.
-- `docs/PROJECT_REPORT.md` — student micro-project report.
-- `run.sh` — compile and launch helper.
+- `src/hydrotrack/HydroTrackApp.java` — Java Swing application
+- `assets/sr-hydrotrack-logo.png` — SR HydroTrack logo
+- `iOS-demo/` — SwiftUI iOS prototype
+- `docs/PROJECT_REPORT.md` — project report
+
+## Scope
+
+This project is an educational prototype. The 2,000 ml goal is a sample value and is not an individualized medical recommendation. The current demonstrations do not synchronize data between devices.
